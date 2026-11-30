@@ -18,8 +18,14 @@
   a{color:inherit}
   header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;max-width:1100px;margin:0 auto}
   .brand img{display:block;height:64px;width:auto}
-  .sound{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:2;border:0;border-radius:999px;padding:12px 22px;
-         font:700 16px Inter,system-ui,sans-serif;background:var(--cyan);color:var(--navy);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4);white-space:nowrap}
+  .video-wrap video{pointer-events:none}
+  .video-wrap.on video{pointer-events:auto}
+  .video-wrap:not(.on){cursor:pointer}
+  .sound{position:absolute;left:0;right:0;top:20px;margin:0 auto;width:max-content;z-index:5;
+         -webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);
+         border:0;border-radius:999px;padding:12px 22px;font:700 16px Inter,system-ui,sans-serif;
+         background:var(--cyan);color:var(--navy);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4);
+         white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .sound[hidden]{display:none}
   .nav a{font-size:14px;color:var(--soft);text-decoration:none;margin-left:18px}
   main{max-width:1100px;margin:0 auto;padding:16px 24px 64px;display:grid;gap:40px;grid-template-columns:1fr;align-items:center}
@@ -47,7 +53,7 @@
   <nav class="nav"><a href="/#servicios">Servicios</a><a href="/#contacto">Contacto</a></nav>
 </header>
 <main>
-  <div class="video-wrap">
+  <div class="video-wrap" id="vw">
     <video id="promo" src="/conocenos/allunified-promo.mp4?v=2" poster="/conocenos/poster.jpg?v=2"
            autoplay muted loop playsinline preload="metadata"
            aria-label="Video: lo que hace ALLUNIFIED Servicios Tecnológicos"></video>
@@ -74,14 +80,20 @@
 <footer>© ALLUNIFIED Servicios Tecnológicos · <a href="/privacidad">Aviso de privacidad</a></footer>
 <script>
 (function(){
-  var v = document.getElementById("promo"), b = document.getElementById("snd");
-  b.addEventListener("click", function(){
-    v.muted = false; v.removeAttribute("muted"); v.volume = 1;
+  var v = document.getElementById("promo"), b = document.getElementById("snd"), w = document.getElementById("vw");
+  var on = false;
+  function activar(e){
+    if (on) return; on = true;
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    b.hidden = true; w.classList.add("on");
+    try { v.muted = false; v.removeAttribute("muted"); v.volume = 1; } catch(_){}
     try { v.currentTime = 0; } catch(_){}
-    var p = v.play(); if (p && p.catch) p.catch(function(){});
-    b.hidden = true;          // un solo control: desaparece el botón propio
-    v.controls = true;        // y aparecen los controles nativos del celular
-  });
+    try { var p = v.play(); if (p && p.catch) p.catch(function(){}); } catch(_){}
+    v.controls = true;
+  }
+  b.addEventListener("click", activar);
+  b.addEventListener("touchend", activar, {passive:false});
+  w.addEventListener("click", activar);   // tocar en cualquier parte del video también activa el sonido
 })();
 </script>
 </body>
