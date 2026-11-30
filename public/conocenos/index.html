@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conoce lo que hacemos | ALLUNIFIED Servicios Tecnológicos</title>
+<meta name="description" content="Infraestructura estable, segura y alineada al negocio. Infraestructura, ciberseguridad, IT/OT, Microsoft 365, operación administrada y gobierno de IA.">
+<meta property="og:title" content="ALLUNIFIED | Conoce lo que hacemos">
+<meta property="og:description" content="Infraestructura estable, segura y alineada al negocio.">
+<meta property="og:image" content="https://www.allunifiedst.com/conocenos/poster.jpg">
+<meta property="og:url" content="https://www.allunifiedst.com/conocenos/">
+<meta name="theme-color" content="#07142B">
+<style>
+  :root{--navy:#07142B;--navy2:#0C2448;--card:#0F2C55;--cyan:#40B4F5;--soft:#C5D3E8;--muted:#8CA5C8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;
+       background:linear-gradient(180deg,var(--navy),var(--navy2));min-height:100vh;line-height:1.5}
+  a{color:inherit}
+  header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;max-width:1100px;margin:0 auto}
+  .brand img{display:block;height:64px;width:auto}
+  .sound{position:absolute;right:12px;bottom:56px;border:0;border-radius:999px;padding:9px 16px;font:600 14px Inter,system-ui,sans-serif;background:rgba(7,20,43,.8);color:#fff;cursor:pointer;box-shadow:0 0 0 1.5px rgba(64,180,245,.6)}
+  .nav a{font-size:14px;color:var(--soft);text-decoration:none;margin-left:18px}
+  main{max-width:1100px;margin:0 auto;padding:16px 24px 64px;display:grid;gap:40px;grid-template-columns:1fr;align-items:center}
+  @media(min-width:860px){main{grid-template-columns:420px 1fr;padding-top:40px}}
+  .video-wrap{position:relative;width:100%;max-width:420px;margin:0 auto;aspect-ratio:9/16;border-radius:22px;overflow:hidden;
+              box-shadow:0 0 0 2px rgba(34,199,232,.5),0 24px 60px rgba(0,0,0,.45);background:#000}
+  video{width:100%;height:100%;display:block;object-fit:cover}
+  .kicker{display:inline-block;border:1.5px solid var(--cyan);color:var(--cyan);border-radius:999px;padding:4px 14px;font-size:12px;font-weight:600;letter-spacing:.12em}
+  h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin:18px 0 14px;font-weight:800}
+  h1 span{color:var(--cyan)}
+  p.lead{color:var(--soft);font-size:18px;max-width:560px}
+  ul.svc{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0}
+  ul.svc li{background:rgba(15,44,85,.7);border:1px solid rgba(34,199,232,.25);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--soft)}
+  ul.svc li strong{display:block;color:#fff;font-size:15px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+  .btn{display:inline-block;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px}
+  .btn.primary{background:var(--cyan);color:var(--navy)}
+  .btn.ghost{border:1.5px solid rgba(255,255,255,.5)}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><img src="/conocenos/logo-allunified.png" alt="ALLUNIFIED Servicios Tecnológicos" height="64"></a>
+  <nav class="nav"><a href="/#servicios">Servicios</a><a href="/#contacto">Contacto</a></nav>
+</header>
+<main>
+  <div class="video-wrap">
+    <video id="promo" src="/conocenos/allunified-promo.mp4" poster="/conocenos/poster.jpg"
+           autoplay muted loop playsinline preload="metadata" controls
+           aria-label="Video: lo que hace ALLUNIFIED Servicios Tecnológicos"></video>
+    <button class="sound" id="snd" type="button">🔊 Activar sonido</button>
+  </div>
+  <section>
+    <span class="kicker">TECNOLOGÍA PARA OPERACIÓN REAL</span>
+    <h1>Infraestructura estable, segura <span>y alineada al negocio.</span></h1>
+    <p class="lead">Convertimos hallazgos técnicos en decisiones ejecutivas, prioridades y planes viables, con foco en la continuidad operativa.</p>
+    <ul class="svc">
+      <li><strong>Infraestructura</strong>IT Infrastructure Assessment</li>
+      <li><strong>Ciberseguridad</strong>Executive Assessment · NIST / ISO 27001</li>
+      <li><strong>Industria</strong>Convergencia IT/OT segura</li>
+      <li><strong>Nube</strong>Microsoft 365 &amp; Cloud</li>
+      <li><strong>Operación</strong>Managed IT &amp; Security</li>
+      <li><strong>Gobierno</strong>GRC &amp; Gobierno de IA · ISO 42001</li>
+    </ul>
+    <div class="cta">
+      <a class="btn primary" href="/assessment">Evaluación gratuita</a>
+      <a class="btn ghost" href="https://wa.me/525599152707?text=Hola%2C%20vi%20su%20video%20y%20me%20interesa%20un%20diagn%C3%B3stico" rel="noopener">Escríbenos por WhatsApp</a>
+    </div>
+  </section>
+</main>
+<footer>© ALLUNIFIED Servicios Tecnológicos · <a href="/privacidad">Aviso de privacidad</a></footer>
+<script>
+(function(){var v=document.getElementById("promo"),b=document.getElementById("snd");
+ b.addEventListener("click",function(){v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play();}b.textContent=v.muted?"🔊 Activar sonido":"🔇 Silenciar";});
+ v.addEventListener("volumechange",function(){b.textContent=v.muted?"🔊 Activar sonido":"🔇 Silenciar";});})();
+</script>
+</body>
+</html>
